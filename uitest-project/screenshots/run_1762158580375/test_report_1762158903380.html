@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI测试报告 - 2025/11/3 16:35:03</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; border-radius: 10px; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .header h1 { font-size: 2.5em; margin-bottom: 10px; }
+        .header p { opacity: 0.9; font-size: 1.1em; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .summary-card { background: white; padding: 25px; border-radius: 10px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.08); transition: transform 0.3s ease; }
+        .summary-card:hover { transform: translateY(-5px); }
+        .summary-card h3 { color: #666; margin-bottom: 10px; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; }
+        .summary-card .value { font-size: 2.5em; font-weight: bold; color: #333; }
+        .success { color: #28a745; }
+        .failed { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .info { color: #17a2b8; }
+        .results-section { background: white; border-radius: 10px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+        .section-title { font-size: 1.8em; margin-bottom: 25px; color: #333; border-bottom: 3px solid #667eea; padding-bottom: 10px; }
+        .step-item { border-left: 4px solid #ddd; padding: 20px; margin-bottom: 15px; background: #f8f9fa; border-radius: 0 8px 8px 0; transition: all 0.3s ease; }
+        .step-item:hover { border-left-color: #667eea; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .step-item.success { border-left-color: #28a745; background: #d4edda; }
+        .step-item.failed { border-left-color: #dc3545; background: #f8d7da; }
+        .step-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .step-status { padding: 5px 12px; border-radius: 20px; font-size: 0.8em; font-weight: bold; text-transform: uppercase; }
+        .step-status.success { background: #28a745; color: white; }
+        .step-status.failed { background: #dc3545; color: white; }
+        .step-description { font-weight: 500; margin-bottom: 8px; }
+        .step-meta { color: #666; font-size: 0.9em; }
+        .error-details { background: #fff; padding: 15px; border-radius: 5px; margin-top: 10px; border-left: 3px solid #dc3545; }
+        .error-message { color: #dc3545; font-weight: 500; margin-bottom: 8px; }
+        .screenshot-link { color: #667eea; text-decoration: none; font-weight: 500; }
+        .screenshot-link:hover { text-decoration: underline; }
+        .footer { text-align: center; margin-top: 40px; padding: 20px; color: #666; border-top: 1px solid #eee; }
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .header { padding: 20px; }
+            .header h1 { font-size: 2em; }
+            .summary { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 UI自动化测试报告</h1>
+            <p>执行时间: 2025/11/3 16:35:03 | 截图目录: D:\demo\uitest-project\screenshots\run_1762158580375</p>
+        </div>
+
+        <div class="summary">
+            <div class="summary-card">
+                <h3>总步骤数</h3>
+                <div class="value">8</div>
+            </div>
+            <div class="summary-card">
+                <h3>成功步骤</h3>
+                <div class="value success">6</div>
+            </div>
+            <div class="summary-card">
+                <h3>失败步骤</h3>
+                <div class="value failed">1</div>
+            </div>
+            <div class="summary-card">
+                <h3>成功率</h3>
+                <div class="value success">
+                    85.71%
+                </div>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2 class="section-title">📋 测试步骤详情</h2>
+            
+                <div class="step-item success">
+                    <div class="step-header">
+                        <span class="step-status success">SUCCESS</span>
+                        <span style="margin-left: auto; font-weight: bold;">步骤 1</span>
+                    </div>
+                    <div class="step-description">打开网页https://www.saucedemo.com/</div>
+                    <div class="step-meta">
+                        执行方法: ai-action |
+                        耗时: 5993ms |
+                        时间: 16:29:53
+                    </div>
+                    
+                </div>
+            
+                <div class="step-item success">
+                    <div class="step-header">
+                        <span class="step-status success">SUCCESS</span>
+                        <span style="margin-left: auto; font-weight: bold;">步骤 2</span>
+                    </div>
+                    <div class="step-description">打开网页https://www.saucedemo.com/</div>
+                    <div class="step-meta">
+                        执行方法: ai-action |
+                        耗时: 8703ms |
+                        时间: 16:30:02
+                    </div>
+                    
+                </div>
+            
+                <div class="step-item success">
+                    <div class="step-header">
+                        <span class="step-status success">SUCCESS</span>
+                        <span style="margin-left: auto; font-weight: bold;">步骤 3</span>
+                    </div>
+                    <div class="step-description">输入用户名为“standard_user”，密码为“secret_sauce”</div>
+                    <div class="step-meta">
+                        执行方法: ai-input |
+                        耗时: 13275ms |
+                        时间: 16:30:16
+                    </div>
+                    
+                </div>
+            
+                <div class="step-item success">
+                    <div class="step-header">
+                        <span class="step-status success">SUCCESS</span>
+                        <span style="margin-left: auto; font-weight: bold;">步骤 4</span>
+                    </div>
+                    <div class="step-description">输入用户名为“standard_user”，密码为“secret_sauce”</div>
+                    <div class="step-meta">
+                        执行方法: ai-action |
+                        耗时: 44487ms |
+                        时间: 16:31:01
+                    </div>
+                    
+                </div>
+            
+                <div class="step-item success">
+                    <div class="step-header">
+                        <span class="step-status success">SUCCESS</span>
+                        <span style="margin-left: auto; font-weight: bold;">步骤 5</span>
+                    </div>
+                    <div class="step-description">点击登录</div>
+                    <div class="step-meta">
+                        执行方法: ai-tap |
+                        耗时: 12432ms |
+                        时间: 16:31:14
+                    </div>
+                    
+                </div>
+            
+                <div class="step-item success">
+                    <div class="step-header">
+                        <span class="step-status success">SUCCESS</span>
+                        <span style="margin-left: auto; font-weight: bold;">步骤 6</span>
+                    </div>
+                    <div class="step-description">点击登录</div>
+                    <div class="step-meta">
+                        执行方法: ai-action |
+                        耗时: 9326ms |
+                        时间: 16:31:24
+                    </div>
+                    
+                </div>
+            
+                <div class="step-item fail">
+                    <div class="step-header">
+                        <span class="step-status fail">FAIL</span>
+                        <span style="margin-left: auto; font-weight: bold;">步骤 7</span>
+                    </div>
+                    <div class="step-description">将前两个物品添加到购物车</div>
+                    <div class="step-meta">
+                        执行方法: undefined |
+                        耗时: 218400ms |
+                        时间: 16:35:03
+                    </div>
+                    
+                        <div class="error-details">
+                            <div class="error-message">❌ Replanning 10 times, which is more than the limit, please split the task into multiple steps
+Error: Replanning 10 times, which is more than the limit, please split the task into multiple steps
+    at Object.executor (file:///D:/demo/uitest-project/scripts/node_modules/@midscene/core/dist/es/agent/tasks.mjs:201:27)
+    at Object.executor (file:///D:/demo/uitest-project/scripts/node_modules/@midscene/core/dist/es/agent/tasks.mjs:57:48)
+    at async Object.executor (file:///D:/demo/uitest-project/scripts/node_modules/@midscene/core/dist/es/agent/tasks.mjs:57:32)
+    at async Executor.flush (file:///D:/demo/uitest-project/scripts/node_modules/@midscene/core/dist/es/ai-model/action-executor.mjs:66:94)
+    at async TaskExecutor.appendErrorPlan (file:///D:/demo/uitest-project/scripts/node_modules/@midscene/core/dist/es/agent/tasks.mjs:591:9)
+    at async PlaywrightAgent.aiAction (file:///D:/demo/uitest-project/scripts/node_modules/@midscene/core/dist/es/agent/agent.mjs:300:38)
+    at async EnhancedExecutor.executeAction (file:///D:/demo/uitest-project/scripts/run_executor_enhanced.js:159:9)
+    at async EnhancedExecutor.executeStep (file:///D:/demo/uitest-project/scripts/run_executor_enhanced.js:44:30)
+    at async main (file:///D:/demo/uitest-project/scripts/run_executor_enhanced.js:410:28)</div>
+                            <div>📸 <a href="file://D:\demo\uitest-project\screenshots\run_1762158580375\failure_step7_row5_1762158901381.png" class="screenshot-link">查看失败截图</a></div>
+                            <div>💡 建议修复: 建议检查页面是否正确加载，或尝试手动验证该操作</div>
+                        </div>
+                    
+                </div>
+            
+        </div>
+
+        <div class="footer">
+            <p>🤖 Generated with Midscene AI Testing Framework | 2025/11/3 16:35:03</p>
+        </div>
+    </div>
+</body>
+</html>

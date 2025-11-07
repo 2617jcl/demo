@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn compile:*)",
+      "Bash(./mvnw:*)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(lsof:*)",
+      "Bash(cmd:*)",
+      "Bash(mvn spring-boot:run:*)",
+      "Bash(/usr/bin/mvn spring-boot:run:*)",
+      "Bash(javac:*)",
+      "Bash(java:*)",
+      "Bash(./mvnw.cmd:*)",
+      "Bash(timeout:*)",
+      "Bash(nul:*)",
+      "Bash(powershell \"Stop-Process -Id 34088 -Force\")",
+      "Bash(curl:*)",
+      "Bash(git checkout:*)",
+      "Bash(powershell:*)",
+      "Bash(git add:*)",
+      "Bash(del:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(ping:*)",
+      "Bash(git config:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

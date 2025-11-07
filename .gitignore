@@ -1,0 +1,17 @@
+node_modules/
+
+# 忽略所有 .env 文件 (通常包含密码和密钥，绝不能上传)
+.env
+.env.*
+
+# 忽略日志文件
+*.log
+
+# 忽略打包后的文件 (这些是自动生成的)
+dist/
+build/
+target/
+
+# 忽略操作系统自动生成的文件
+.DS_Store
+Thumbs.db

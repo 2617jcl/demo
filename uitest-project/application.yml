@@ -1,0 +1,23 @@
+server:
+  port: 8081
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# 自定义配置
+uitest:
+  # Node.js 脚本路径（绝对路径）
+  node-script-path: D:\demo\uitest-project\scripts\run_executor_enhanced.js
+
+  # 临时文件目录
+  temp-dir: ${java.io.tmpdir}/uitest
+
+  # 执行超时（分钟）
+  execution-timeout: 5
+
+logging:
+  level:
+    com.example.uitest: DEBUG
