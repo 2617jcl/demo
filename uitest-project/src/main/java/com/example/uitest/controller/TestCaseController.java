@@ -2,21 +2,18 @@ package com.example.uitest.controller;
 
 import com.example.uitest.model.*;
 import com.example.uitest.service.DocxParserService;
-import com.example.uitest.service.NodeExecutorService;
 import com.example.uitest.service.ParameterizedTestService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.CompletableFuture;
 
 /**
  * 测试用例管理控制器
- * 专注于测试用例的CRUD操作，不包含执行功能
+ * 专注于测试用例的CRUD操作和数据集管理，不包含执行功能
  */
 @RestController
 @RequestMapping("/api/v1/testcases")
@@ -26,13 +23,7 @@ public class TestCaseController {
     private DocxParserService docxParserService;
 
     @Autowired
-    private NodeExecutorService nodeExecutorService;
-
-    @Autowired
     private ParameterizedTestService parameterizedTestService;
-
-    @Autowired
-    private ObjectMapper objectMapper;
 
     /**
      * 上传Word文档并解析为测试用例
@@ -179,118 +170,11 @@ public class TestCaseController {
         }
     }
 
-    /**
-     * 执行单个测试用例
-     */
-    @PostMapping("/{testId}/execute")
-    public ResponseEntity<Map<String, Object>> executeTestCase(
-            @PathVariable String testId,
-            @RequestParam(value = "stopOnFailure", defaultValue = "true") boolean stopOnFailure) {
-
-        try {
-            Map<String, Object> result = parameterizedTestService.executeParameterizedTest(testId, stopOnFailure);
-
-            return ResponseEntity.ok(Map.of(
-                "success", true,
-                "result", result
-            ));
-
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of(
-                "success", false,
-                "error", "执行失败: " + e.getMessage()
-            ));
-        }
-    }
-
-    /**
-     * 异步执行测试用例
-     */
-    @PostMapping("/testcases/{testId}/execute-async")
-    public CompletableFuture<ResponseEntity<Map<String, Object>>> executeTestCaseAsync(
-            @PathVariable String testId,
-            @RequestParam(value = "stopOnFailure", defaultValue = "true") boolean stopOnFailure) {
-
-        return parameterizedTestService.executeParameterizedTestAsync(testId, stopOnFailure)
-            .thenApply(result -> ResponseEntity.ok(Map.of(
-                "success", true,
-                "result", result
-            )))
-            .exceptionally(e -> ResponseEntity.badRequest().body(Map.of(
-                "success", false,
-                "error", "执行失败: " + e.getMessage()
-            )));
-    }
-
-    /**
-     * 执行单个步骤
-     */
-    @PostMapping("/testcases/{testId}/execute-step")
-    public ResponseEntity<Map<String, Object>> executeStep(
-            @PathVariable String testId,
-            @RequestBody Map<String, Object> request) {
-        try {
-            TestInstruction step = objectMapper.convertValue(request.get("step"), TestInstruction.class);
-            String datasetId = (String) request.get("datasetId");
-
-            Map<String, Object> result = parameterizedTestService.executeStep(testId, step, datasetId);
-
-            return ResponseEntity.ok(Map.of(
-                "success", true,
-                "result", result
-            ));
-
-        } catch (Exception e) {
-            return ResponseEntity.badRequest().body(Map.of(
-                "success", false,
-                "error", "步骤执行失败: " + e.getMessage()
-            ));
-        }
-    }
-
-    /**
-     * 批量执行多个测试用例
-     */
-    @PostMapping("/testcases/batch-execute")
-    public ResponseEntity<Map<String, Object>> batchExecute(
-            @RequestBody List<String> testIds,
-            @RequestParam(value = "stopOnFailure", defaultValue = "false") boolean stopOnFailure) {
-
-        List<Map<String, Object>> results = new java.util.ArrayList<>();
-
-        for (String testId : testIds) {
-            try {
-                Map<String, Object> result = parameterizedTestService.executeParameterizedTest(testId, stopOnFailure);
-                results.add(Map.of(
-                    "testId", testId,
-                    "success", true,
-                    "result", result
-                ));
-            } catch (Exception e) {
-                results.add(Map.of(
-                    "testId", testId,
-                    "success", false,
-                    "error", e.getMessage()
-                ));
-
-                if (stopOnFailure) {
-                    break;
-                }
-            }
-        }
-
-        return ResponseEntity.ok(Map.of(
-            "success", true,
-            "results", results,
-            "total", testIds.size(),
-            "executed", results.size()
-        ));
-    }
-
+  
     /**
      * 删除参数化测试用例
      */
-    @DeleteMapping("/testcases/{testId}")
+    @DeleteMapping("/{testId}")
     public ResponseEntity<Map<String, Object>> deleteTestCase(@PathVariable String testId) {
         try {
             parameterizedTestService.deleteParameterizedTest(testId);
@@ -309,33 +193,12 @@ public class TestCaseController {
     }
 
     /**
-     * 获取执行历史记录（简单示例，实际应使用数据库）
-     */
-    @GetMapping("/history")
-    public ResponseEntity<Map<String, Object>> getExecutionHistory(
-            @RequestParam(value = "page", defaultValue = "0") int page,
-            @RequestParam(value = "size", defaultValue = "10") int size) {
-
-        // 这里应该从数据库查询，现在返回空列表
-        return ResponseEntity.ok(Map.of(
-            "success", true,
-            "history", List.of(),
-            "page", page,
-            "size", size,
-            "total", 0
-        ));
-    }
-
-    /**
      * 健康检查
      */
     @GetMapping("/health")
     public ResponseEntity<Map<String, Object>> healthCheck() {
-        boolean nodeHealthy = nodeExecutorService.validateNodeEnvironment();
-
         return ResponseEntity.ok(Map.of(
             "status", "ok",
-            "nodejs", nodeHealthy ? "ok" : "error",
             "timestamp", System.currentTimeMillis()
         ));
     }

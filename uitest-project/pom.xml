@@ -46,6 +46,7 @@
 			<scope>test</scope>
 		</dependency>
 
+	
         <!-- SLF4J 日志 -->
         <dependency>
             <groupId>org.slf4j</groupId>

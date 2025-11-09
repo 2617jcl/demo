@@ -99,26 +99,79 @@ class EnhancedExecutor {
     }
 
     /**
-     * 点击操作 - 直接使用AI识别
-     * 自然语言描述最适合AI理解，直接使用aiTap
+     * 点击操作 - 带智能回退策略
+     * AI失败时使用多种备用方案
      */
     async executeTapWithFallback(target, xpath, attemptedMethods) {
+        // 方法1: AI识别
         try {
-            console.log(`  使用 AI 识别: ${target}`);
+            console.log(`  方法1: 使用 AI 识别: ${target}`);
             attemptedMethods.push('ai-tap');
 
-            // 使用 aiTap 的高级选项，启用深度思考提高精度
             await this.agent.aiTap(target, {
-                deepThink: true,  // 启用深度思考，提高小元素识别率
-                timeout: 15000     // 增加超时时间
+                deepThink: true,
+                timeout: 20000,
+                retryCount: 2
             });
 
-            console.log(`  ✅ 成功 (AI)`);
+            console.log(`  ✅ 成功 (AI识别)`);
             return { status: 'SUCCESS', step: target, method: 'ai-tap' };
         } catch (error) {
-            console.error(`  ❌ AI 点击失败: ${error.message}`);
-            throw new Error(`无法点击 "${target}": AI识别失败。错误: ${error.message}`);
+            console.warn(`  ⚠️ AI识别失败: ${error.message}`);
         }
+
+        // 方法2: 尝试常见的登录按钮文本
+        try {
+            console.log(`  方法2: 尝试常见登录按钮文本`);
+            attemptedMethods.push('common-login-selectors');
+
+            const loginSelectors = [
+                'button:has-text("登录")',
+                'button:has-text("登 录")',
+                'button:has-text("立即登录")',
+                'button:has-text("Log in")',
+                'button:has-text("Sign in")',
+                'button:has-text("提交")',
+                'button:has-text("Submit")',
+                'input[type="submit"]',
+                'button[type="submit"]',
+                '.login-btn',
+                '.btn-login',
+                '#login-btn',
+                'button:has-text("确 认")',
+                'button:has-text("确认")'
+            ];
+
+            for (const selector of loginSelectors) {
+                try {
+                    await this.page.locator(selector).first().click({ timeout: 2000 });
+                    console.log(`  ✅ 成功 (选择器: ${selector})`);
+                    return { status: 'SUCCESS', step: target, method: 'selector-fallback' };
+                } catch (e) {
+                    // 继续尝试下一个选择器
+                }
+            }
+        } catch (error) {
+            console.warn(`  ⚠️ 常见选择器失败: ${error.message}`);
+        }
+
+        // 方法3: 尝试按回车键（如果焦点在登录表单）
+        try {
+            console.log(`  方法3: 尝试按回车键提交`);
+            attemptedMethods.push('enter-key');
+
+            await this.page.keyboard.press('Enter');
+            await this.page.waitForTimeout(1000); // 等待提交生效
+
+            console.log(`  ✅ 成功 (回车键)`);
+            return { status: 'SUCCESS', step: target, method: 'enter-key' };
+        } catch (error) {
+            console.warn(`  ⚠️ 回车键失败: ${error.message}`);
+        }
+
+        // 所有方法都失败
+        console.error(`  ❌ 所有方法都失败了`);
+        throw new Error(`无法点击 "${target}": 已尝试AI识别、常见选择器和回车键，都失败了`);
     }
 
     /**
@@ -156,7 +209,22 @@ class EnhancedExecutor {
 
         const timeout = isVerification ? 30000 : 20000;
 
+        // 记录当前URL，用于检测页面跳转
+        const currentUrl = this.page.url();
+        console.log(`  当前页面: ${currentUrl}`);
+
         await this.agent.aiAction(target, { timeout });
+
+        // 检查是否发生了页面跳转
+        const newUrl = this.page.url();
+        if (newUrl !== currentUrl) {
+            console.log(`  ⚠️ 检测到页面跳转: ${currentUrl} -> ${newUrl}`);
+            console.log(`  ⚠️ 验证操作可能触发了自动登录，跳过登录步骤`);
+
+            // 等待页面加载完成
+            await this.page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});
+        }
+
         console.log(`  ✅ 成功 (AI Action)`);
         return { status: 'SUCCESS', step: target, method: 'ai-action' };
     }

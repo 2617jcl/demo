@@ -85,7 +85,11 @@ public class StepBatchExecuteService {
             // 更新最终状态
             batchResult.setStatus("COMPLETED");
             batchResult.setEndTime(System.currentTimeMillis());
-            batchResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+            if (batchResult.getEndTime() != null && batchResult.getStartTime() != null) {
+                batchResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+            } else {
+                batchResult.setDuration(0L);
+            }
 
             logger.info("步骤批量执行完成，批次ID: {}, 成功: {}, 失败: {}, 耗时: {}ms",
                        batchId, batchResult.getSuccessCount(), batchResult.getFailureCount(), batchResult.getDuration());
@@ -95,7 +99,11 @@ public class StepBatchExecuteService {
             batchResult.setStatus("FAILED");
             batchResult.setErrorMessage(e.getMessage());
             batchResult.setEndTime(System.currentTimeMillis());
-            batchResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+            if (batchResult.getEndTime() != null && batchResult.getStartTime() != null) {
+                batchResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+            } else {
+                batchResult.setDuration(0L);
+            }
         }
 
         // 生成HTML报告
@@ -327,7 +335,11 @@ public class StepBatchExecuteService {
         }
 
         result.setEndTime(System.currentTimeMillis());
-        result.setDuration(result.getEndTime() - result.getStartTime());
+        if (result.getEndTime() != null && result.getStartTime() != null) {
+            result.setDuration(result.getEndTime() - result.getStartTime());
+        } else {
+            result.setDuration(0L);
+        }
 
         return result;
     }
@@ -464,9 +476,12 @@ public class StepBatchExecuteService {
             // 执行测试用例（所有步骤在同一个浏览器会话中）
             ExecutionResult executionResult = nodeExecutorService.executeTestCase(testCase, null);
 
-            // 解析结果
-            if (executionResult.getStatus().equals("SUCCESS")) {
-                // 创建成功的结果
+            // 解析结果 - 改进成功率统计逻辑
+            // 即使整体状态不是SUCCESS，也要正确统计每个步骤的成功/失败状态
+            if (executionResult.getStatus().equals("SUCCESS") ||
+                executionResult.getStatus().equals("PARTIAL_SUCCESS")) {
+
+                // 创建所有步骤的结果
                 for (int i = 0; i < steps.size(); i++) {
                     StepExecutionResult stepResult = new StepExecutionResult();
                     stepResult.setStepIndex(i);
@@ -474,14 +489,47 @@ public class StepBatchExecuteService {
                     stepResult.setAction(steps.get(i).getAction());
                     stepResult.setTarget(steps.get(i).getTarget());
                     stepResult.setValue(steps.get(i).getValue());
-                    stepResult.setStatus("SUCCESS");
+
+                    // 检查这个步骤是否在失败列表中
+                    final int currentIndex = i;
+                    boolean isFailedStep = executionResult.getFailedSteps().stream()
+                        .anyMatch(failed -> failed.getExecutionIndex() - 1 == currentIndex);
+
+                    if (isFailedStep) {
+                        // 找到对应的失败信息
+                        ExecutionResult.FailedStepDetail failedDetail = executionResult.getFailedSteps().stream()
+                            .filter(failed -> failed.getExecutionIndex() - 1 == currentIndex)
+                            .findFirst()
+                            .orElse(null);
+
+                        stepResult.setStatus("FAILED");
+                        stepResult.setErrorMessage(failedDetail != null ? failedDetail.getErrorMessage() : "步骤执行失败");
+                        stepResult.setErrorDetails(failedDetail != null ? failedDetail.getErrorMessage() : "步骤执行失败");
+                        stepResult.setScreenshotPath(failedDetail != null ? failedDetail.getScreenshotPath() : null);
+                    } else {
+                        // 步骤成功
+                        stepResult.setStatus("SUCCESS");
+                    }
+
                     stepResult.setStartTime(batchResult.getStartTime());
                     stepResult.setEndTime(batchResult.getEndTime());
-                    stepResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+                    if (batchResult.getEndTime() != null && batchResult.getStartTime() != null) {
+                        stepResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+                    } else {
+                        stepResult.setDuration(0L);
+                    }
 
                     batchResult.addStepResult(stepResult);
                 }
-                batchResult.addLog("所有步骤执行成功");
+
+                if (executionResult.getStatus().equals("SUCCESS")) {
+                    batchResult.addLog("所有步骤执行成功");
+                } else {
+                    batchResult.addLog("部分步骤执行成功，存在失败的步骤");
+                }
+
+                // 成功或部分成功的情况，步骤已经添加完毕，直接返回
+                return;
             } else {
                 // 处理失败情况
                 batchResult.setErrorMessage(executionResult.getError());
@@ -520,7 +568,11 @@ public class StepBatchExecuteService {
                         stepResult.setStatus("SUCCESS");
                         stepResult.setStartTime(batchResult.getStartTime());
                         stepResult.setEndTime(batchResult.getEndTime());
-                        stepResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+                        if (batchResult.getEndTime() != null && batchResult.getStartTime() != null) {
+                            stepResult.setDuration(batchResult.getEndTime() - batchResult.getStartTime());
+                        } else {
+                            stepResult.setDuration(0L);
+                        }
 
                         batchResult.addStepResult(stepResult);
                     }

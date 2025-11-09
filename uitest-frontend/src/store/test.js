@@ -117,30 +117,36 @@ export const useTestStore = defineStore('test', {
       this.executingTests.add(testId)
       try {
         const response = await testApi.executeTest(testId, stopOnFailure)
+        console.log('Execute test response:', response) // 添加调试日志
 
         // 保存执行结果
-        const resultIndex = this.executionResults.findIndex(
-          r => r.parameterizedTestId === testId
-        )
-        if (resultIndex >= 0) {
-          this.executionResults[resultIndex] = response.result
-        } else {
-          this.executionResults.push(response.result)
-        }
+        if (response.result) {
+          const resultIndex = this.executionResults.findIndex(
+            r => r.parameterizedTestId === testId
+          )
+          if (resultIndex >= 0) {
+            this.executionResults[resultIndex] = response.result
+          } else {
+            this.executionResults.push(response.result)
+          }
 
-        const summary = response.result.summary
-        if (summary.failedDatasets > 0) {
-          ElMessage.warning(
-            `测试完成，成功 ${summary.passedDatasets}/${summary.totalDatasets}`
-          )
+          const summary = response.result.summary
+          if (summary && summary.failedDatasets > 0) {
+            ElMessage.warning(
+              `测试完成，成功 ${summary.passedDatasets}/${summary.totalDatasets}`
+            )
+          } else if (summary) {
+            ElMessage.success(
+              `测试全部通过，共执行 ${summary.totalDatasets} 个数据集`
+            )
+          }
         } else {
-          ElMessage.success(
-            `测试全部通过，共执行 ${summary.totalDatasets} 个数据集`
-          )
+          ElMessage.success('测试执行完成')
         }
 
         return response
       } catch (error) {
+        console.error('Execute test error:', error) // 添加调试日志
         ElMessage.error('测试执行失败: ' + error.message)
         throw error
       } finally {
@@ -194,37 +200,12 @@ export const useTestStore = defineStore('test', {
       }
     },
 
-    // 执行单个步骤
-    async executeSingleStep(testId, step, datasetId) {
-      try {
-        const response = await testApi.executeSingleStep(testId, step, datasetId)
-        return response
-      } catch (error) {
-        ElMessage.error('步骤执行失败: ' + error.message)
-        throw error
-      }
-    },
-
-    // 批量执行步骤
-    async executeStepsBatch(request) {
-      try {
-        const response = await stepBatchApi.executeStepsBatch(request)
-        return response
-      } catch (error) {
-        ElMessage.error('批量执行步骤失败: ' + error.message)
-        throw error
-      }
-    },
-
     // 从参数化测试执行选定步骤
     async executeStepsFromParameterized(testId, datasetId, stepIndexes, continueOnFailure = false) {
       try {
-        const response = await stepBatchApi.executeStepsFromParameterized({
-          testId,
-          datasetId,
-          stepIndexes,
-          continueOnFailure
-        })
+        const response = await stepBatchApi.executeStepsFromParameterized(
+          testId, datasetId, stepIndexes, continueOnFailure
+        )
         return response
       } catch (error) {
         ElMessage.error('执行选定步骤失败: ' + error.message)
@@ -232,10 +213,21 @@ export const useTestStore = defineStore('test', {
       }
     },
 
-    // 执行单个步骤（新API）
+    // 执行单个步骤（从测试用例上下文）
+    async executeStepFromTestCase(testId, stepIndex, datasetId) {
+      try {
+        const response = await stepBatchApi.executeStepFromTestCase(testId, stepIndex, datasetId)
+        return response
+      } catch (error) {
+        ElMessage.error('步骤执行失败: ' + error.message)
+        throw error
+      }
+    },
+
+    // 执行单个独立步骤
     async executeStep(request) {
       try {
-        const response = await stepBatchApi.executeSingleStep(request)
+        const response = await stepApi.executeStep(request)
         return response
       } catch (error) {
         ElMessage.error('步骤执行失败: ' + error.message)

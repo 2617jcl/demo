@@ -3,7 +3,7 @@ import axios from 'axios'
 // 配置axios
 const api = axios.create({
   baseURL: 'http://localhost:8081/api/v1/testcases',
-  timeout: 30000
+  timeout: 300000 // 5分钟超时，支持长时间运行的测试
 })
 
 // 响应拦截器
@@ -59,30 +59,22 @@ export const testApi = {
 
   // 执行单个测试
   async executeTest(testId, stopOnFailure = true) {
-    return api.post(`/${testId}/execute`, null, {
+    return executionApi.post(`/executions/testcases/${testId}`, null, {
       params: { stopOnFailure }
     })
   },
 
   // 异步执行测试
   async executeTestAsync(testId, stopOnFailure = true) {
-    return api.post(`/${testId}/execute-async`, null, {
+    return executionApi.post(`/executions/testcases/${testId}/async`, null, {
       params: { stopOnFailure }
     })
   },
 
   // 批量执行测试
   async batchExecute(testIds, stopOnFailure = false) {
-    return api.post('/batch-execute', testIds, {
+    return executionApi.post('/executions/testcases/batch', testIds, {
       params: { stopOnFailure }
-    })
-  },
-
-  // 执行单个步骤
-  async executeSingleStep(testId, step, datasetId) {
-    return api.post(`/${testId}/execute-step`, {
-      step,
-      datasetId
     })
   },
 
@@ -104,53 +96,68 @@ export const testApi = {
   }
 }
 
-// 步骤批量执行API（使用不同的baseURL）
-const stepApi = axios.create({
-  baseURL: 'http://localhost:8081/api/test/steps',
-  timeout: 30000
+// 执行相关API（使用不同的baseURL）
+const executionApi = axios.create({
+  baseURL: 'http://localhost:8081/api/v1',
+  timeout: 300000 // 5分钟超时，支持长时间运行的测试
 })
 
-stepApi.interceptors.response.use(
+executionApi.interceptors.response.use(
   response => response.data,
   error => {
-    console.error('Step API Error:', error)
+    console.error('Execution API Error:', error)
     return Promise.reject(error)
   }
 )
 
 export const stepBatchApi = {
-  // 批量执行步骤
-  async executeStepsBatch(request) {
-    return stepApi.post('/batch-execute', request)
-  },
-
-  // 异步批量执行步骤
-  async executeStepsBatchAsync(request) {
-    return stepApi.post('/batch-execute-async', request)
-  },
-
   // 从参数化测试执行选定步骤
-  async executeStepsFromParameterized(request) {
-    return stepApi.post('/execute-from-parameterized', request)
+  async executeStepsFromParameterized(testId, datasetId, stepIndexes, continueOnFailure = false) {
+    return executionApi.post(`/executions/testcases/${testId}/steps`, {
+      datasetId, stepIndexes, continueOnFailure
+    })
   },
 
-  // 执行单个步骤
-  async executeSingleStep(request) {
-    return stepApi.post('/execute-single', request)
+  // 执行单个步骤（从测试用例上下文）
+  async executeStepFromTestCase(testId, stepIndex, datasetId) {
+    return executionApi.post(`/executions/testcases/${testId}/steps/${stepIndex}`, { datasetId })
+  },
+
+  // 获取执行结果
+  async getExecutionResult(executionId) {
+    return executionApi.get(`/executions/${executionId}`)
+  },
+
+  // 获取正在运行的执行
+  async getRunningExecutions() {
+    return executionApi.get('/executions/running')
+  },
+
+  // 清理已完成的执行
+  async cleanupCompletedExecutions() {
+    return executionApi.delete('/executions/cleanup')
+  }
+}
+
+// 独立步骤执行API
+export const stepApi = {
+  // 执行单个独立步骤
+  async executeStep(request) {
+    return executionApi.post('/steps/execute', request)
+  },
+
+  // 批量执行独立步骤
+  async batchExecute(request) {
+    return executionApi.post('/steps/batch', request)
+  },
+
+  // 异步批量执行独立步骤
+  async batchExecuteAsync(request) {
+    return executionApi.post('/steps/batch/async', request)
   },
 
   // 获取批次执行结果
   async getBatchResult(batchId) {
-    return stepApi.get(`/batch/${batchId}`)
-  },
-
-  // 获取正在执行的批次
-  async getRunningBatches() {
-    return stepApi.get('/batches/running')
-  },
-
-  // 清理已完成的批次
-  async cleanupCompletedBatches() {
-    return stepApi.delete('/batches/cleanup')
+    return executionApi.get(`/steps/batch/${batchId}`)
   }
 }

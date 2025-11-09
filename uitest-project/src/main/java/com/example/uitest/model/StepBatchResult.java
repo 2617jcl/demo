@@ -119,7 +119,11 @@ public class StepBatchResult {
      */
     public void addStepResult(StepExecutionResult result) {
         stepResults.add(result);
-        totalSteps++;
+
+        // 只有当totalSteps为0时才设置（初始化），否则不重复计数
+        if (totalSteps == 0) {
+            totalSteps = 1;
+        }
 
         if (result.isSuccess()) {
             successCount++;
