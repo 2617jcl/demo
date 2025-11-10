@@ -8,8 +8,8 @@ import com.example.uitest.entity.TestCaseEntity;
 import com.example.uitest.entity.TestInstructionEntity;
 import com.example.uitest.mapper.TestCaseMapper;
 import com.example.uitest.mapper.TestInstructionMapper;
-import com.example.uitest.model.TestCase;
-import com.example.uitest.model.TestInstruction;
+import com.example.uitest.dto.TestCase;
+import com.example.uitest.dto.TestInstruction;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -77,7 +77,7 @@ public class TestCaseService extends ServiceImpl<TestCaseMapper, TestCaseEntity>
             return null;
         }
 
-        TestCase testCase = testCaseConverter.toModel(entity);
+        TestCase testCase = testCaseConverter.toDto(entity);
 
         // 加载步骤
         List<TestInstructionEntity> instructions = testInstructionMapper.selectList(
@@ -87,7 +87,7 @@ public class TestCaseService extends ServiceImpl<TestCaseMapper, TestCaseEntity>
         );
 
         if (instructions != null && !instructions.isEmpty()) {
-            testCase.setSteps(testInstructionConverter.toModelList(instructions));
+            testCase.setSteps(testInstructionConverter.toDtoList(instructions));
         }
 
         return testCase;
@@ -98,7 +98,7 @@ public class TestCaseService extends ServiceImpl<TestCaseMapper, TestCaseEntity>
      */
     public List<TestCase> getAllTestCases() {
         List<TestCaseEntity> entities = this.list();
-        return testCaseConverter.toModelList(entities);
+        return testCaseConverter.toDtoList(entities);
     }
 
     /**
@@ -110,7 +110,7 @@ public class TestCaseService extends ServiceImpl<TestCaseMapper, TestCaseEntity>
                 .eq("module", module)
                 .orderByAsc("create_time")
         );
-        return testCaseConverter.toModelList(entities);
+        return testCaseConverter.toDtoList(entities);
     }
 
     /**
@@ -122,7 +122,7 @@ public class TestCaseService extends ServiceImpl<TestCaseMapper, TestCaseEntity>
                 .eq("priority", priority)
                 .orderByAsc("create_time")
         );
-        return testCaseConverter.toModelList(entities);
+        return testCaseConverter.toDtoList(entities);
     }
 
     /**

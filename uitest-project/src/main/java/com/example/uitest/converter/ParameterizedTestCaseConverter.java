@@ -2,8 +2,8 @@ package com.example.uitest.converter;
 
 import com.example.uitest.entity.ParameterizedTestCaseEntity;
 import com.example.uitest.entity.TestDatasetsEntity;
-import com.example.uitest.model.ParameterizedTestCase;
-import com.example.uitest.model.TestDataset;
+import com.example.uitest.dto.ParameterizedTestCase;
+import com.example.uitest.dto.TestDataset;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,9 +26,9 @@ public class ParameterizedTestCaseConverter {
     }
 
     /**
-     * Entity转Model
+     * Entity转Dto
      */
-    public ParameterizedTestCase toModel(ParameterizedTestCaseEntity entity) {
+    public ParameterizedTestCase toDto(ParameterizedTestCaseEntity entity) {
         if (entity == null) {
             return null;
         }
@@ -48,7 +48,7 @@ public class ParameterizedTestCaseConverter {
     }
 
     /**
-     * Model转Entity
+     * Dto转Entity
      */
     public ParameterizedTestCaseEntity toEntity(ParameterizedTestCase model) {
         if (model == null) {
@@ -72,12 +72,12 @@ public class ParameterizedTestCaseConverter {
     /**
      * Entity列表转Model列表
      */
-    public List<ParameterizedTestCase> toModelList(List<ParameterizedTestCaseEntity> entityList) {
+    public List<ParameterizedTestCase> toDtoList(List<ParameterizedTestCaseEntity> entityList) {
         if (entityList == null) {
             return null;
         }
         return entityList.stream()
-                .map(this::toModel)
+                .map(this::toDto)
                 .collect(java.util.stream.Collectors.toList());
     }
 

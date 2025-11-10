@@ -1,6 +1,6 @@
 package com.example.uitest.controller;
 
-import com.example.uitest.model.*;
+import com.example.uitest.dto.*;
 import com.example.uitest.service.DocxParserService;
 import com.example.uitest.service.ParameterizedTestCaseService;
 import com.example.uitest.service.TestCaseService;

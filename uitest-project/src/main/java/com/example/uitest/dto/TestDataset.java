@@ -1,4 +1,4 @@
-package com.example.uitest.model;
+package com.example.uitest.dto;
 
 import lombok.Data;
 import lombok.AllArgsConstructor;

@@ -12,7 +12,7 @@ import com.example.uitest.entity.TestInstructionEntity;
 import com.example.uitest.mapper.ParameterizedTestCaseMapper;
 import com.example.uitest.mapper.TestDatasetsMapper;
 import com.example.uitest.mapper.TestInstructionMapper;
-import com.example.uitest.model.*;
+import com.example.uitest.dto.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -142,7 +142,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
      */
     public List<ParameterizedTestCase> getAllParameterizedTests() {
         List<ParameterizedTestCaseEntity> entities = this.list();
-        List<ParameterizedTestCase> paramTests = parameterizedTestCaseConverter.toModelList(entities);
+        List<ParameterizedTestCase> paramTests = parameterizedTestCaseConverter.toDtoList(entities);
 
         // 加载每个测试的模板步骤和数据集
         for (ParameterizedTestCase paramTest : paramTests) {
@@ -153,7 +153,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
                     .orderByAsc("step_index")
             );
             if (instructionEntities != null && !instructionEntities.isEmpty()) {
-                paramTest.setTemplateSteps(testInstructionConverter.toModelList(instructionEntities));
+                paramTest.setTemplateSteps(testInstructionConverter.toDtoList(instructionEntities));
             } else {
                 paramTest.setTemplateSteps(new ArrayList<>());
             }
@@ -165,7 +165,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
                     .orderByAsc("create_time")
             );
             if (datasetEntities != null && !datasetEntities.isEmpty()) {
-                paramTest.setDatasets(testDatasetsConverter.toModelList(datasetEntities));
+                paramTest.setDatasets(testDatasetsConverter.toDtoList(datasetEntities));
             } else {
                 paramTest.setDatasets(new ArrayList<>());
             }
@@ -183,7 +183,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
             return null;
         }
 
-        ParameterizedTestCase paramTest = parameterizedTestCaseConverter.toModel(entity);
+        ParameterizedTestCase paramTest = parameterizedTestCaseConverter.toDto(entity);
 
         // 加载模板步骤
         List<TestInstructionEntity> instructionEntities = testInstructionMapper.selectList(
@@ -192,7 +192,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
                 .orderByAsc("step_index")
         );
         if (instructionEntities != null && !instructionEntities.isEmpty()) {
-            paramTest.setTemplateSteps(testInstructionConverter.toModelList(instructionEntities));
+            paramTest.setTemplateSteps(testInstructionConverter.toDtoList(instructionEntities));
         } else {
             paramTest.setTemplateSteps(new ArrayList<>());
         }
@@ -204,7 +204,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
                 .orderByAsc("create_time")
         );
         if (datasetEntities != null && !datasetEntities.isEmpty()) {
-            paramTest.setDatasets(testDatasetsConverter.toModelList(datasetEntities));
+            paramTest.setDatasets(testDatasetsConverter.toDtoList(datasetEntities));
         } else {
             paramTest.setDatasets(new ArrayList<>());
         }
@@ -230,7 +230,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
 
         testDatasetsMapper.updateById(existing);
 
-        return testDatasetsConverter.toModel(existing);
+        return testDatasetsConverter.toDto(existing);
     }
 
     /**
@@ -267,7 +267,7 @@ public class ParameterizedTestCaseService extends ServiceImpl<ParameterizedTestC
      */
     public TestDataset getDatasetById(String datasetId) {
         TestDatasetsEntity entity = testDatasetsMapper.selectById(datasetId);
-        return entity != null ? testDatasetsConverter.toModel(entity) : null;
+        return entity != null ? testDatasetsConverter.toDto(entity) : null;
     }
 
     /**

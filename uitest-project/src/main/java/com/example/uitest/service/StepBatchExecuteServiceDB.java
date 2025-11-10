@@ -8,7 +8,7 @@ import com.example.uitest.entity.StepBatchResultEntity;
 import com.example.uitest.entity.StepExecutionResultEntity;
 import com.example.uitest.mapper.StepBatchResultMapper;
 import com.example.uitest.mapper.StepExecutionResultMapper;
-import com.example.uitest.model.*;
+import com.example.uitest.dto.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
@@ -465,7 +465,7 @@ public class StepBatchExecuteServiceDB extends ServiceImpl<StepBatchResultMapper
             return null;
         }
 
-        StepBatchResult batchResult = stepBatchResultConverter.toModel(entity);
+        StepBatchResult batchResult = stepBatchResultConverter.toDto(entity);
 
         // 加载步骤执行结果
         List<StepExecutionResultEntity> stepEntities = stepExecutionResultMapper.selectList(
@@ -474,7 +474,7 @@ public class StepBatchExecuteServiceDB extends ServiceImpl<StepBatchResultMapper
                 .orderByAsc("step_index")
         );
         if (stepEntities != null && !stepEntities.isEmpty()) {
-            batchResult.setStepResults(stepExecutionResultConverter.toModelList(stepEntities));
+            batchResult.setStepResults(stepExecutionResultConverter.toDtoList(stepEntities));
         }
 
         return batchResult;
@@ -489,7 +489,7 @@ public class StepBatchExecuteServiceDB extends ServiceImpl<StepBatchResultMapper
                 .orderByDesc("create_time")
         );
 
-        List<StepBatchResult> results = stepBatchResultConverter.toModelList(entities);
+        List<StepBatchResult> results = stepBatchResultConverter.toDtoList(entities);
 
         // 为每个结果加载步骤执行结果（可选，根据性能需求决定）
         // for (StepBatchResult result : results) {
@@ -499,7 +499,7 @@ public class StepBatchExecuteServiceDB extends ServiceImpl<StepBatchResultMapper
         //             .orderByAsc("step_index")
         //     );
         //     if (stepEntities != null && !stepEntities.isEmpty()) {
-        //         result.setStepResults(stepExecutionResultConverter.toModelList(stepEntities));
+        //         result.setStepResults(stepExecutionResultConverter.toDtoList(stepEntities));
         //     }
         // }
 

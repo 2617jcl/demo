@@ -1,7 +1,7 @@
 package com.example.uitest.service;
 
-import com.example.uitest.model.TestCase;
-import com.example.uitest.model.TestInstruction;
+import com.example.uitest.dto.TestCase;
+import com.example.uitest.dto.TestInstruction;
 import org.apache.poi.xwpf.usermodel.*;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;

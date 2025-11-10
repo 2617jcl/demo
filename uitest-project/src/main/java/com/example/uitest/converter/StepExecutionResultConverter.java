@@ -1,7 +1,7 @@
 package com.example.uitest.converter;
 
 import com.example.uitest.entity.StepExecutionResultEntity;
-import com.example.uitest.model.StepExecutionResult;
+import com.example.uitest.dto.StepExecutionResult;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -14,9 +14,9 @@ import java.util.ArrayList;
 public class StepExecutionResultConverter {
 
     /**
-     * Entity转Model
+     * Entity转Dto
      */
-    public StepExecutionResult toModel(StepExecutionResultEntity entity) {
+    public StepExecutionResult toDto(StepExecutionResultEntity entity) {
         if (entity == null) {
             return null;
         }
@@ -41,7 +41,7 @@ public class StepExecutionResultConverter {
     }
 
     /**
-     * Model转Entity
+     * Dto转Entity
      */
     public StepExecutionResultEntity toEntity(StepExecutionResult model) {
         if (model == null) {
@@ -70,12 +70,12 @@ public class StepExecutionResultConverter {
     /**
      * Entity列表转Model列表
      */
-    public List<StepExecutionResult> toModelList(List<StepExecutionResultEntity> entityList) {
+    public List<StepExecutionResult> toDtoList(List<StepExecutionResultEntity> entityList) {
         if (entityList == null) {
             return null;
         }
         return entityList.stream()
-                .map(this::toModel)
+                .map(this::toDto)
                 .collect(java.util.stream.Collectors.toList());
     }
 

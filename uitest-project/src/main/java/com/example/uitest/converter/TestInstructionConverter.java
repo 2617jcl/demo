@@ -1,7 +1,7 @@
 package com.example.uitest.converter;
 
 import com.example.uitest.entity.TestInstructionEntity;
-import com.example.uitest.model.TestInstruction;
+import com.example.uitest.dto.TestInstruction;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -14,9 +14,9 @@ import java.util.stream.Collectors;
 public class TestInstructionConverter {
 
     /**
-     * Entity转Model
+     * Entity转Dto
      */
-    public TestInstruction toModel(TestInstructionEntity entity) {
+    public TestInstruction toDto(TestInstructionEntity entity) {
         if (entity == null) {
             return null;
         }
@@ -33,7 +33,7 @@ public class TestInstructionConverter {
     }
 
     /**
-     * Model转Entity
+     * Dto转Entity
      * 注意：需要额外提供testCaseId参数
      */
     public TestInstructionEntity toEntity(TestInstruction model, String testCaseId) {
@@ -55,12 +55,12 @@ public class TestInstructionConverter {
     /**
      * Entity列表转Model列表
      */
-    public List<TestInstruction> toModelList(List<TestInstructionEntity> entityList) {
+    public List<TestInstruction> toDtoList(List<TestInstructionEntity> entityList) {
         if (entityList == null) {
             return null;
         }
         return entityList.stream()
-                .map(this::toModel)
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 

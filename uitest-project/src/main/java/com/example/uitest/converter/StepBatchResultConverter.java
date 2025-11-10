@@ -2,8 +2,8 @@ package com.example.uitest.converter;
 
 import com.example.uitest.entity.StepBatchResultEntity;
 import com.example.uitest.entity.StepExecutionResultEntity;
-import com.example.uitest.model.StepBatchResult;
-import com.example.uitest.model.StepExecutionResult;
+import com.example.uitest.dto.StepBatchResult;
+import com.example.uitest.dto.StepExecutionResult;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,9 +26,9 @@ public class StepBatchResultConverter {
     }
 
     /**
-     * Entity转Model
+     * Entity转Dto
      */
-    public StepBatchResult toModel(StepBatchResultEntity entity) {
+    public StepBatchResult toDto(StepBatchResultEntity entity) {
         if (entity == null) {
             return null;
         }
@@ -53,7 +53,7 @@ public class StepBatchResultConverter {
     }
 
     /**
-     * Model转Entity
+     * Dto转Entity
      */
     public StepBatchResultEntity toEntity(StepBatchResult model) {
         if (model == null) {
@@ -81,12 +81,12 @@ public class StepBatchResultConverter {
     /**
      * Entity列表转Model列表
      */
-    public List<StepBatchResult> toModelList(List<StepBatchResultEntity> entityList) {
+    public List<StepBatchResult> toDtoList(List<StepBatchResultEntity> entityList) {
         if (entityList == null) {
             return null;
         }
         return entityList.stream()
-                .map(this::toModel)
+                .map(this::toDto)
                 .collect(java.util.stream.Collectors.toList());
     }
 

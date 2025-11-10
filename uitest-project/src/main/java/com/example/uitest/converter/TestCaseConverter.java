@@ -1,7 +1,7 @@
 package com.example.uitest.converter;
 
 import com.example.uitest.entity.TestCaseEntity;
-import com.example.uitest.model.TestCase;
+import com.example.uitest.dto.TestCase;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -15,9 +15,9 @@ import java.util.stream.Collectors;
 public class TestCaseConverter {
 
     /**
-     * Entity转Model
+     * Entity转Dto
      */
-    public TestCase toModel(TestCaseEntity entity) {
+    public TestCase toDto(TestCaseEntity entity) {
         if (entity == null) {
             return null;
         }
@@ -37,7 +37,7 @@ public class TestCaseConverter {
     }
 
     /**
-     * Model转Entity
+     * Dto转Entity
      */
     public TestCaseEntity toEntity(TestCase model) {
         if (model == null) {
@@ -60,12 +60,12 @@ public class TestCaseConverter {
     /**
      * Entity列表转Model列表
      */
-    public List<TestCase> toModelList(List<TestCaseEntity> entityList) {
+    public List<TestCase> toDtoList(List<TestCaseEntity> entityList) {
         if (entityList == null) {
             return null;
         }
         return entityList.stream()
-                .map(this::toModel)
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 

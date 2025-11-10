@@ -1,7 +1,7 @@
 package com.example.uitest.service;
 
-import com.example.uitest.model.TestCase;
-import com.example.uitest.model.ExecutionResult;
+import com.example.uitest.dto.TestCase;
+import com.example.uitest.dto.ExecutionResult;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;

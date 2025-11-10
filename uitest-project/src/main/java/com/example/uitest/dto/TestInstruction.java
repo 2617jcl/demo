@@ -1,4 +1,4 @@
-package com.example.uitest.model;
+package com.example.uitest.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;

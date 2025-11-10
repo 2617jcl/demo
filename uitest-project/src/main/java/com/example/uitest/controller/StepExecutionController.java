@@ -1,6 +1,6 @@
 package com.example.uitest.controller;
 
-import com.example.uitest.model.*;
+import com.example.uitest.dto.*;
 import com.example.uitest.service.StepBatchExecuteServiceDB;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

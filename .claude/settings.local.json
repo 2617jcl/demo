@@ -30,7 +30,8 @@
       "Bash(dir:*)",
       "Bash(curl.exe:*)",
       "Bash(python:*)",
-      "Bash(D:demotest_api.bat)"
+      "Bash(D:demotest_api.bat)",
+      "Bash(find:*)"
     ],
     "deny": [],
     "ask": []
