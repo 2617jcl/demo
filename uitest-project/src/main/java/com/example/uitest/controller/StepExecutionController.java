@@ -1,7 +1,7 @@
 package com.example.uitest.controller;
 
 import com.example.uitest.model.*;
-import com.example.uitest.service.StepBatchExecuteService;
+import com.example.uitest.service.StepBatchExecuteServiceDB;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -26,7 +26,7 @@ public class StepExecutionController {
     private static final Logger logger = LoggerFactory.getLogger(StepExecutionController.class);
 
     @Autowired
-    private StepBatchExecuteService stepBatchExecuteService;
+    private StepBatchExecuteServiceDB stepBatchExecuteServiceDB;
 
     /**
      * 执行单个独立步骤
@@ -55,7 +55,7 @@ public class StepExecutionController {
             executeRequest.setScreenshotAfterStep(true);
 
             // 执行步骤
-            StepBatchResult batchResult = stepBatchExecuteService.executeStepsBatch(executeRequest);
+            StepBatchResult batchResult = stepBatchExecuteServiceDB.executeStepsBatch(executeRequest);
 
             // 返回结果
             Map<String, Object> response = new HashMap<>();
@@ -90,7 +90,7 @@ public class StepExecutionController {
             @RequestBody StepBatchExecuteRequest request) {
 
         try {
-            StepBatchResult result = stepBatchExecuteService.executeStepsBatch(request);
+            StepBatchResult result = stepBatchExecuteServiceDB.executeStepsBatch(request);
             return ResponseEntity.ok(result);
 
         } catch (Exception e) {
@@ -111,7 +111,7 @@ public class StepExecutionController {
      */
     @GetMapping("/batch/{batchId}")
     public ResponseEntity<StepBatchResult> getBatchResult(@PathVariable String batchId) {
-        StepBatchResult result = stepBatchExecuteService.getBatchResult(batchId);
+        StepBatchResult result = stepBatchExecuteServiceDB.getBatchResult(batchId);
 
         if (result == null) {
             StepBatchResult notFound = new StepBatchResult();
@@ -134,7 +134,7 @@ public class StepExecutionController {
         try {
             // 异步执行
             CompletableFuture<StepBatchResult> future =
-                stepBatchExecuteService.executeStepsBatchAsync(request);
+                stepBatchExecuteServiceDB.executeStepsBatchAsync(request);
 
             // 立即返回批次ID
             Map<String, Object> response = new HashMap<>();

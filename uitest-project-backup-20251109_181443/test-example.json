@@ -1,0 +1,74 @@
+{
+  "description": "测试步骤批量执行示例",
+  "examples": [
+    {
+      "name": "批量执行登录步骤",
+      "request": {
+        "targetURL": "https://example.com/login",
+        "steps": [
+          {
+            "action": "aiInput",
+            "target": "用户名输入框",
+            "value": "${username}",
+            "stepDescription": "输入用户名"
+          },
+          {
+            "action": "aiInput",
+            "target": "密码输入框",
+            "value": "${password}",
+            "stepDescription": "输入密码"
+          },
+          {
+            "action": "aiTap",
+            "target": "登录按钮",
+            "stepDescription": "点击登录按钮"
+          }
+        ],
+        "parameters": {
+          "username": "admin",
+          "password": "123456"
+        },
+        "continueOnFailure": false,
+        "screenshotAfterStep": true,
+        "executeMode": "SEQUENTIAL"
+      }
+    },
+    {
+      "name": "执行单个搜索步骤",
+      "request": {
+        "action": "aiInput",
+        "target": "搜索框",
+        "value": "测试产品",
+        "stepDescription": "在搜索框输入关键词",
+        "targetURL": "https://example.com",
+        "parameters": {}
+      }
+    },
+    {
+      "name": "使用数据集执行多个登录测试",
+      "datasets": [
+        {
+          "name": "管理员账号",
+          "parameters": {
+            "username": "admin",
+            "password": "admin123"
+          }
+        },
+        {
+          "name": "普通用户账号",
+          "parameters": {
+            "username": "user1",
+            "password": "user123"
+          }
+        },
+        {
+          "name": "错误密码测试",
+          "parameters": {
+            "username": "admin",
+            "password": "wrongpass"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -25,7 +25,12 @@
       "Bash(git push:*)",
       "Bash(ping:*)",
       "Bash(git config:*)",
-      "Bash(copy:*)"
+      "Bash(copy:*)",
+      "Bash(mysql:*)",
+      "Bash(dir:*)",
+      "Bash(curl.exe:*)",
+      "Bash(python:*)",
+      "Bash(D:demotest_api.bat)"
     ],
     "deny": [],
     "ask": []

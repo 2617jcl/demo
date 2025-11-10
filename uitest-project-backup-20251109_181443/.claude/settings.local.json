@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node:*)",
+      "Bash(javac:*)",
+      "Bash(java:*)",
+      "Bash(dir:*)",
+      "Bash(findstr:*)",
+      "Bash(mvn compile exec:java:*)",
+      "Bash(./mvnw.cmd:*)",
+      "Bash(timeout:*)",
+      "Bash(ping:*)",
+      "Bash(nul)",
+      "Bash(curl:*)",
+      "Bash(netstat:*)",
+      "Bash(taskkill:*)",
+      "Bash(wmic process where ProcessId=51916 delete:*)",
+      "Bash(npm run dev:*)",
+      "Bash(npx vite:*)",
+      "Bash(where:*)",
+      "Bash(\"C:\\Program Files\\nodejs\\node.exe\" --version)",
+      "Bash(\"C:\\Program Files\\nodejs\\node.exe\" \"C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js\" run dev)",
+      "Bash(\"C:\\Program Files\\nodejs\\node.exe\" node_modulesvitebinvite.js:*)",
+      "Bash(node_modules.binvite.cmd:*)",
+      "Bash(cmd /c \"node_modules\\.bin\\vite.cmd --host 0.0.0.0 --port 5173\")",
+      "Bash(powershell:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

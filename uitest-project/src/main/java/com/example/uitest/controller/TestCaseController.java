@@ -2,7 +2,8 @@ package com.example.uitest.controller;
 
 import com.example.uitest.model.*;
 import com.example.uitest.service.DocxParserService;
-import com.example.uitest.service.ParameterizedTestService;
+import com.example.uitest.service.ParameterizedTestCaseService;
+import com.example.uitest.service.TestCaseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,10 @@ public class TestCaseController {
     private DocxParserService docxParserService;
 
     @Autowired
-    private ParameterizedTestService parameterizedTestService;
+    private ParameterizedTestCaseService parameterizedTestCaseService;
+
+    @Autowired
+    private TestCaseService testCaseService;
 
     /**
      * 上传Word文档并解析为测试用例
@@ -41,7 +45,7 @@ public class TestCaseController {
             TestCase testCase = docxParserService.parseTestCaseDocument(tempPath);
 
             // 创建参数化测试用例
-            ParameterizedTestCase paramTest = parameterizedTestService.createParameterizedTest(testCase);
+            ParameterizedTestCase paramTest = parameterizedTestCaseService.createParameterizedTest(testCase);
 
             // 清理临时文件
             new java.io.File(tempPath).delete();
@@ -66,7 +70,7 @@ public class TestCaseController {
      */
     @GetMapping
     public ResponseEntity<Map<String, Object>> getAllTestCases() {
-        List<ParameterizedTestCase> paramTests = parameterizedTestService.getAllParameterizedTests();
+        List<ParameterizedTestCase> paramTests = parameterizedTestCaseService.getAllParameterizedTests();
 
         return ResponseEntity.ok(Map.of(
             "success", true,
@@ -80,7 +84,7 @@ public class TestCaseController {
      */
     @GetMapping("/{testId}")
     public ResponseEntity<Map<String, Object>> getTestCase(@PathVariable String testId) {
-        ParameterizedTestCase paramTest = parameterizedTestService.getParameterizedTest(testId);
+        ParameterizedTestCase paramTest = parameterizedTestCaseService.getParameterizedTest(testId);
 
         if (paramTest == null) {
             return ResponseEntity.notFound().build();
@@ -111,7 +115,7 @@ public class TestCaseController {
                 ));
             }
 
-            List<TestDataset> datasets = parameterizedTestService.addDatasetsFromTable(testId, tableData);
+            List<TestDataset> datasets = parameterizedTestCaseService.addDatasetsFromTable(testId, tableData);
 
             return ResponseEntity.ok(Map.of(
                 "success", true,
@@ -138,7 +142,7 @@ public class TestCaseController {
             @RequestBody TestInstruction step) {
 
         try {
-            ParameterizedTestCase paramTest = parameterizedTestService.getParameterizedTest(testId);
+            ParameterizedTestCase paramTest = parameterizedTestCaseService.getParameterizedTest(testId);
 
             if (paramTest == null) {
                 return ResponseEntity.notFound().build();
@@ -177,7 +181,7 @@ public class TestCaseController {
     @DeleteMapping("/{testId}")
     public ResponseEntity<Map<String, Object>> deleteTestCase(@PathVariable String testId) {
         try {
-            parameterizedTestService.deleteParameterizedTest(testId);
+            parameterizedTestCaseService.deleteParameterizedTest(testId);
 
             return ResponseEntity.ok(Map.of(
                 "success", true,

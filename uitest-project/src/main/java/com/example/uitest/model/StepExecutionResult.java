@@ -84,6 +84,11 @@ public class StepExecutionResult {
     private String screenshotPath;
 
     /**
+     * 批次ID（关联到StepBatchResult）
+     */
+    private String batchId;
+
+    /**
      * 是否成功
      */
     public boolean isSuccess() {
